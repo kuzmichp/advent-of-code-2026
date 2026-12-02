@@ -11,17 +11,10 @@ import java.util.Map;
 public final class Day02 implements Day {
 
   private static final String WAYPOINTS = "roygbv";
-  private static final int[][] WAYPOINT_MOVES = {
-      {6, 1, 2, 3, 4, 5},
-      {5, 6, 1, 2, 3, 4},
-      {4, 5, 6, 1, 2, 3},
-      {3, 4, 5, 6, 1, 2},
-      {2, 3, 4, 5, 6, 1},
-      {1, 2, 3, 4, 5, 6}
-  };
 
   private static int moves(char from, char to) {
-    return WAYPOINT_MOVES[WAYPOINTS.indexOf(from)][WAYPOINTS.indexOf(to)];
+    int diff = Math.floorMod(WAYPOINTS.indexOf(to) - WAYPOINTS.indexOf(from), WAYPOINTS.length());
+    return diff == 0 ? WAYPOINTS.length() : diff;
   }
 
   @Override
