@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number (two digits, e.g. 01)",
+      "default": "01"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "bazel-debug-test",
+      "type": "shell",
+      "command": "bazel test --java_debug --test_output=streamed --test_timeout=3600 //src/test/java/aoc/day${input:day}:day${input:day}_test",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^$",
+              "file": 1,
+              "location": 2,
+              "message": 3
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Listening for transport dt_socket at address: 5005"
+          }
+        }
+      ]
+    },
+    {
+      "label": "bazel-debug-run",
+      "type": "shell",
+      "command": "bazel run //src/main/java/aoc/day${input:day} -- --debug",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^$",
+              "file": 1,
+              "location": 2,
+              "message": 3
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Listening for transport dt_socket at address: 5005"
+          }
+        }
+      ]
+    }
+  ]
+}

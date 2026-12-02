@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug Day Test (Bazel)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005,
+      "preLaunchTask": "bazel-debug-test"
+    },
+    {
+      "type": "java",
+      "name": "Debug Day Solution (Bazel)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005,
+      "preLaunchTask": "bazel-debug-run"
+    },
+    {
+      "type": "java",
+      "name": "Attach to Bazel (5005)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005
+    }
+  ]
+}
