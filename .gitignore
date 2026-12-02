@@ -1,0 +1,17 @@
+# Advent of Code personal puzzle inputs (never commit)
+inputs/**/input.txt
+
+# Bazel output symlinks
+/bazel-*
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

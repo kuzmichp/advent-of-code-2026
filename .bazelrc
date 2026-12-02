@@ -1,0 +1,8 @@
+# Use Java 21 for both target and host/tool compilation and execution.
+build --java_language_version=21
+build --tool_java_language_version=21
+build --java_runtime_version=remotejdk_21
+build --tool_java_runtime_version=remotejdk_21
+
+# Show test output when tests fail.
+test --test_output=errors

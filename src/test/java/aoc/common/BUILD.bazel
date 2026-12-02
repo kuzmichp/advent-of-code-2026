@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_test")
+
+java_test(
+    name = "input_reader_test",
+    size = "small",
+    srcs = ["InputReaderTest.java"],
+    test_class = "aoc.common.InputReaderTest",
+    deps = [
+        "//src/main/java/aoc/common",
+        "@maven//:junit_junit",
+    ],
+)
