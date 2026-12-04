@@ -44,8 +44,41 @@ public final class Day03 implements Day {
 
   @Override
   public String part2(String input) {
-    // TODO: Implement Day 03 Part 2.
-    return "";
+    List<String> grid = InputReader.nonEmptyLines(input);
+    if (grid.isEmpty()) {
+      return "0";
+    }
+
+    int rows = grid.size();
+    int cols = grid.get(0).length();
+    long squares = 0L;
+
+    for (int i = 0; i < rows; i++) {
+      String topRow = grid.get(i);
+      for (int j = 0; j < cols; j++) {
+        if (topRow.charAt(j) != TREE) {
+          continue;
+        }
+        // Treat (i, j) as the topmost (and leftmost if tied) vertex of a square.
+        // Its bounding box has top-left at (i, j - dr) and side offset d = dr + dc:
+        //   dr == 0 -> grid-aligned square of size (dc + 1)
+        //   dr > 0  -> rotated square inscribed in a (dr + dc + 1) bounding box, shifted by dr
+        int maxDr = Math.min(j, rows - 2 - i);
+        for (int dr = 0; dr <= maxDr; dr++) {
+          String rightRow = grid.get(i + dr);
+          int maxDc = Math.min(cols - 1 - j, rows - 1 - i - dr);
+          for (int dc = 1; dc <= maxDc; dc++) {
+            if (rightRow.charAt(j + dc) == TREE
+                && grid.get(i + dr + dc).charAt(j + dc - dr) == TREE
+                && grid.get(i + dc).charAt(j - dr) == TREE) {
+              squares++;
+            }
+          }
+        }
+      }
+    }
+
+    return String.valueOf(squares);
   }
 
   public static void main(String[] args) {
