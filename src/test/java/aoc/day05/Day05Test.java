@@ -58,4 +58,9 @@ public class Day05Test {
         """;
     assertEquals("4268", day.part1(multiline));
   }
+
+  @Test
+  public void part2Sample() {
+    assertEquals("35332647", day.part2(SAMPLE_INPUT));
+  }
 }

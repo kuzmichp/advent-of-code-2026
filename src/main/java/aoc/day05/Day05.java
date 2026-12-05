@@ -12,6 +12,7 @@ import java.util.Set;
 /** Solution for Advent of Code 2026, Day 05: Rhythmic Factory. */
 public final class Day05 implements Day {
   private static final int MAX_PRESSES = 3;
+  private static final BigInteger MAX_DISPLAY_VALUE = BigInteger.valueOf(9999);
 
   private record Step(BigInteger value, ButtonOperation operation, int presses) {}
 
@@ -19,12 +20,7 @@ public final class Day05 implements Day {
   public String part1(String input) {
     List<ButtonOperation> operations = ButtonParser.parse(input);
     Set<BigInteger> reachable = findReachableValues(operations, MAX_PRESSES);
-
-    BigInteger sum = BigInteger.ZERO;
-    for (BigInteger value : reachable) {
-      sum = sum.add(value);
-    }
-    return sum.toString();
+    return sumValues(reachable).toString();
   }
 
   private static Set<BigInteger> findReachableValues(
@@ -55,8 +51,43 @@ public final class Day05 implements Day {
 
   @Override
   public String part2(String input) {
-    // TODO: Implement Day 05 Part 2.
-    return "";
+    List<ButtonOperation> operations = ButtonParser.parse(input);
+    Set<BigInteger> reachable = findReachableUpToLimit(operations, MAX_DISPLAY_VALUE);
+    return sumValues(reachable).toString();
+  }
+
+  private static Set<BigInteger> findReachableUpToLimit(
+      List<ButtonOperation> operations, BigInteger maxValue) {
+    Set<BigInteger> reachable = new HashSet<>();
+    reachable.add(BigInteger.ZERO);
+
+    Queue<Step> queue = new ArrayDeque<>();
+    for (ButtonOperation operation : operations) {
+      queue.add(new Step(BigInteger.ZERO, operation, 1));
+    }
+
+    while (!queue.isEmpty()) {
+      Step step = queue.poll();
+      BigInteger nextValue = step.operation().apply(step.value());
+      if (nextValue.compareTo(maxValue) > 0) {
+        continue;
+      }
+      if (reachable.add(nextValue)) {
+        for (ButtonOperation operation : operations) {
+          queue.add(new Step(nextValue, operation, step.presses() + 1));
+        }
+      }
+    }
+
+    return reachable;
+  }
+
+  private static BigInteger sumValues(Set<BigInteger> values) {
+    BigInteger sum = BigInteger.ZERO;
+    for (BigInteger value : values) {
+      sum = sum.add(value);
+    }
+    return sum;
   }
 
   public static void main(String[] args) {
