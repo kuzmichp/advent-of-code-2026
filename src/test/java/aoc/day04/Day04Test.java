@@ -31,4 +31,26 @@ public class Day04Test {
   public void part1SampleTotal() {
     assertEquals("16", day.part1(SAMPLE_INPUT));
   }
+
+  @Test
+  public void part2Sample() {
+    String input =
+        """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+        """;
+    assertEquals("16", day.part2(input));
+  }
 }

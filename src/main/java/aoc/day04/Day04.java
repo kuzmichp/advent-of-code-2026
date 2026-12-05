@@ -67,8 +67,35 @@ public final class Day04 implements Day {
 
   @Override
   public String part2(String input) {
-    // TODO: Implement Day 04 Part 2.
-    return "";
+    String barcode = input.replaceAll("\\s+", "");
+    return String.valueOf(findShortestCoveringWindow(barcode));
+  }
+
+  private static int findShortestCoveringWindow(String barcode) {
+    for (int windowSize = 1; windowSize <= barcode.length(); windowSize++) {
+      if (canCoverWithWindow(barcode, windowSize)) {
+        return windowSize;
+      }
+    }
+    return barcode.length();
+  }
+
+  private static boolean canCoverWithWindow(String barcode, int windowSize) {
+    for (int offset = 0; offset < windowSize; offset++) {
+      char expected = UNKNOWN;
+      for (int i = offset; i < barcode.length(); i += windowSize) {
+        char current = barcode.charAt(i);
+        if (current == UNKNOWN) {
+          continue;
+        }
+        if (expected == UNKNOWN) {
+          expected = current;
+        } else if (current != expected) {
+          return false;
+        }
+      }
+    }
+    return true;
   }
 
   public static void main(String[] args) {
