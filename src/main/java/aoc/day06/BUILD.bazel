@@ -1,0 +1,16 @@
+load("@rules_java//java:defs.bzl", "java_binary", "java_library")
+
+java_library(
+    name = "day06_lib",
+    srcs = ["Day06.java"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/main/java/aoc/common",
+    ],
+)
+
+java_binary(
+    name = "day06",
+    main_class = "aoc.day06.Day06",
+    runtime_deps = [":day06_lib"],
+)
