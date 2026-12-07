@@ -25,8 +25,43 @@ public class Day07Test {
   }
 
   @Test
-  public void part2ResolvesX() {
-    String input = SAMPLE_INPUT + "X is +5,-7 from SHOVEL\n";
-    assertEquals("10190,13790", day.part2(input));
+  public void part2CancelsFreeVariables() {
+    String input =
+        """
+        X is between VHMPWK and JKFRJW
+        NGSRPC is between JKFRJW and VHMPWK
+        NGSRPC is at 100,200
+        UNRELATED is +1,-2 from GHOST
+        """;
+    assertEquals("100,200", day.part2(input));
+  }
+
+  @Test
+  public void part2HandlesDuplicateLeftHandSides() {
+    String input =
+        """
+        BBD is between WP and HFHSSM
+        BBD is between WP and TWNP
+        HFHSSM is at 10,20
+        X is +5,-7 from TWNP
+        """;
+    assertEquals("15,13", day.part2(input));
+  }
+
+  @Test
+  public void part2SolvesCoupledCycleOfEquations() {
+    // A = (0, 0), B = (4, 8), C = (8, 16), X = (6, 12)
+    // Coupled system where B and X depend on each other via midpoints:
+    //   B is between A and C -> 2B - A - C = 0
+    //   X is between B and C -> 2X - B - C = 0
+    //   C is +2,+4 from X    -> C - X = (2, 4)
+    String input =
+        """
+        A is at 0,0
+        B is between A and C
+        X is between B and C
+        C is +2,+4 from X
+        """;
+    assertEquals("6,12", day.part2(input));
   }
 }

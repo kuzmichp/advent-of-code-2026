@@ -3,7 +3,9 @@ package aoc.day07;
 import aoc.common.Day;
 import aoc.common.InputReader;
 import aoc.common.Runner;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,14 +35,17 @@ public final class Day07 implements Day {
 
   @Override
   public String part1(String input) {
-    return resolveTarget(input, PART1_TARGET);
-  }
-
-  private static String resolveTarget(String input, String target) {
     Map<String, Instruction> instructions = parseInstructions(input);
     Map<String, Location> resolved = new HashMap<>();
-    Location location = resolve(target, instructions, resolved);
-    return location.x() + "," + location.y();
+    Location shovel = resolve(PART1_TARGET, instructions, resolved);
+    return shovel.x() + "," + shovel.y();
+  }
+
+  @Override
+  public String part2(String input) {
+    List<LinearSystemSolver.Equation> equations = parseEquations(input);
+    LinearSystemSolver.Solution xLocation = LinearSystemSolver.solveForTarget(equations, PART2_TARGET);
+    return xLocation.x() + "," + xLocation.y();
   }
 
   private static Map<String, Instruction> parseInstructions(String input) {
@@ -77,6 +82,56 @@ public final class Day07 implements Day {
       throw new IllegalArgumentException("Unrecognized instruction: " + line);
     }
     return instructions;
+  }
+
+  private static List<LinearSystemSolver.Equation> parseEquations(String input) {
+    List<LinearSystemSolver.Equation> equations = new ArrayList<>();
+    for (String rawLine : InputReader.nonEmptyLines(input)) {
+      String line = rawLine.trim();
+
+      Matcher at = AT_PATTERN.matcher(line);
+      if (at.matches()) {
+        Map<String, Long> terms = new HashMap<>();
+        terms.put(at.group(1), 1L);
+        equations.add(
+            new LinearSystemSolver.Equation(
+                terms, Long.parseLong(at.group(2)), Long.parseLong(at.group(3))));
+        continue;
+      }
+
+      Matcher offset = OFFSET_PATTERN.matcher(line);
+      if (offset.matches()) {
+        Map<String, Long> terms = new HashMap<>();
+        addTerm(terms, offset.group(1), 1L);
+        addTerm(terms, offset.group(4), -1L);
+        equations.add(
+            new LinearSystemSolver.Equation(
+                terms, Long.parseLong(offset.group(2)), Long.parseLong(offset.group(3))));
+        continue;
+      }
+
+      Matcher between = BETWEEN_PATTERN.matcher(line);
+      if (between.matches()) {
+        Map<String, Long> terms = new HashMap<>();
+        addTerm(terms, between.group(1), 2L);
+        addTerm(terms, between.group(2), -1L);
+        addTerm(terms, between.group(3), -1L);
+        equations.add(new LinearSystemSolver.Equation(terms, 0L, 0L));
+        continue;
+      }
+
+      throw new IllegalArgumentException("Unrecognized instruction: " + line);
+    }
+    return equations;
+  }
+
+  private static void addTerm(Map<String, Long> terms, String variable, long delta) {
+    long updated = terms.getOrDefault(variable, 0L) + delta;
+    if (updated == 0L) {
+      terms.remove(variable);
+    } else {
+      terms.put(variable, updated);
+    }
   }
 
   private static Location resolve(
@@ -122,11 +177,6 @@ public final class Day07 implements Day {
     Location first = resolve(firstName, instructions, resolved);
     Location second = resolve(secondName, instructions, resolved);
     return new Location((first.x() + second.x()) / 2, (first.y() + second.y()) / 2);
-  }
-
-  @Override
-  public String part2(String input) {
-    return resolveTarget(input, PART2_TARGET);
   }
 
   public static void main(String[] args) {
