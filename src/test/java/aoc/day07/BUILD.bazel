@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_test")
+
+java_test(
+    name = "day07_test",
+    size = "small",
+    srcs = ["Day07Test.java"],
+    test_class = "aoc.day07.Day07Test",
+    deps = [
+        "//src/main/java/aoc/day07:day07_lib",
+        "@maven//:junit_junit",
+    ],
+)
