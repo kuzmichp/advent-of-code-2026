@@ -10,7 +10,8 @@ import java.util.regex.Pattern;
 
 /** Solution for Advent of Code 2026, Day 07: Lava Flows. */
 public final class Day07 implements Day {
-  private static final String TARGET_LOCATION = "SHOVEL";
+  private static final String PART1_TARGET = "SHOVEL";
+  private static final String PART2_TARGET = "X";
 
   private static final Pattern AT_PATTERN =
       Pattern.compile("^([A-Z]+) is at ([+-]?\\d+),([+-]?\\d+)$");
@@ -32,10 +33,14 @@ public final class Day07 implements Day {
 
   @Override
   public String part1(String input) {
+    return resolveTarget(input, PART1_TARGET);
+  }
+
+  private static String resolveTarget(String input, String target) {
     Map<String, Instruction> instructions = parseInstructions(input);
     Map<String, Location> resolved = new HashMap<>();
-    Location shovel = resolve(TARGET_LOCATION, instructions, resolved);
-    return shovel.x() + "," + shovel.y();
+    Location location = resolve(target, instructions, resolved);
+    return location.x() + "," + location.y();
   }
 
   private static Map<String, Instruction> parseInstructions(String input) {
@@ -121,8 +126,7 @@ public final class Day07 implements Day {
 
   @Override
   public String part2(String input) {
-    // TODO: Implement Day 07 Part 2.
-    return "";
+    return resolveTarget(input, PART2_TARGET);
   }
 
   public static void main(String[] args) {

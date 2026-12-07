@@ -23,4 +23,10 @@ public class Day07Test {
   public void part1Sample() {
     assertEquals("10185,13797", day.part1(SAMPLE_INPUT));
   }
+
+  @Test
+  public void part2ResolvesX() {
+    String input = SAMPLE_INPUT + "X is +5,-7 from SHOVEL\n";
+    assertEquals("10190,13790", day.part2(input));
+  }
 }
